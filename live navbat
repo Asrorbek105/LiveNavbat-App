@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveNavbat</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      max-width: 430px;
+      margin: 40px auto;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: #1f2937;
+      border-radius: 18px;
+      padding: 24px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>LiveNavbat</h1>
+    <div class="card">
+      <p>Sizning navbat raqamingiz</p>
+      <h2 id="number">A-001</h2>
+      <p id="status">Oldinda: 3 kishi</p>
+      <p id="time">Taxminiy kutish: 15 daqiqa</p>
+      <button onclick="joinQueue()">Navbat olish</button>
+    </div>
+  </main>
+
+  <script>
+    let queueNumber = 1;
+
+    function joinQueue() {
+      document.getElementById("number").textContent =
+        "A-" + String(queueNumber++).padStart(3, "0");
+      document.getElementById("status").textContent =
+        "Oldinda: " + Math.max(queueNumber - 1, 0) + " kishi";
+      document.getElementById("time").textContent =
+        "Taxminiy kutish: " + Math.max(queueNumber * 5, 5) + " daqiqa";
+    }
+  </script>
+</body>
+</html>
